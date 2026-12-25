@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Decorate My Tree</title>
+        <link rel="stylesheet" href="main.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    </head>
+
+    <body>
+        <video id="backgroundVideo1" autoplay muted loop playsinline>
+            <source src="background1.mp4" type="video/mp4">  
+        </video>
+
+        <video id="backgroundVideo2" autoplay muted loop playsinline>
+            <source src="background2.mp4" type="video/mp4">
+        </video>
+
+        <div id="accountArea">
+            <button id="loginButton">Log in</button>
+            <button id="logoutButton" hidden>Log out</button>
+            <button id="settingsButton">⚙️settings</button>
+        </div>
+
+        <dialog id="loginBox">
+            <form id="loginForm">
+                <h2>Welcome back Boss!</h2>
+
+                <label for="emailInput">Email</label>
+                <input id="emailInput" type="email" required>a
+
+                <label for="passwordInput">Password</label>
+                <input id="passwordInput" type="password" required>
+
+                <p id="loginError" class="note"></p>
+
+                <button type="submit">Log in</button>
+                <button type="button" id="loginCancel" class="outline">Cancel</button>
+            </form>
+        </dialog>
+        <dialog id="settingsBox">
+            <form id="settingsForm">
+                <h2>Settings</h2>
+                <h3>Background</h3>
+                <div id="backgroundPicker">
+                    <label>
+                        <input type="radio" name="background" value="background1.mp4" checked>
+                        <span>Winter Blue</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="background" value="background2.mp4">
+                        <span>Winter Night</span>
+                    </label>
+                </div>
+                <h3>Choose your tree</h3>
+
+<div id="treePicker">
+    <label>
+        <input type="radio" name="tree" value="tree1.png" checked>
+        <img src="tree1.png" alt="Green tree">
+    </label>
+
+    <label>
+        <input type="radio" name="tree" value="tree2.png">
+        <img src="tree2.png" alt="Blue tree">
+    </label>
+
+    <label>
+        <input type="radio" name="tree" value="tree3.png">
+        <img src="tree3.png" alt="Pink tree">
+    </label>
+
+    <label>
+        <input type="radio" name="tree" value="tree4.png">
+        <img src="tree4.png" alt="Purple tree">
+    </label>
+</div>
+                
+                <button type="button" id="saveSettings">Save Changes</button>
+                <button type="button" id="closeSettings" class="outline">Cancel</button>
+            </form>
+        </dialog>
+
+        <div id="backgroundOverlay"></div>
+
+        <h1>Decorate My Tree!</h1>
+        <p id="count">0 gifts!</p>
+
+        <div id="nebulaControls">
+            <button id="nebulaToggle">NEBULA: ON</button>
+    <button id="nebulaMode">Nebula</button>
+    <button id="discoMode">Disco</button>
+</div>
+
+        <div id="tree1" class="tree">
+            <img class="treeImage" src="tree1.png" alt="Christmas tree">
+            
+        </div>
+
+        <div id="tree2" class="tree">
+            <img class="treeImage" src="tree2.png" alt="Christmas tree">
+            
+        </div>
+
+        <div id="tree3" class="tree">
+            <img class="treeImage" src="tree3.png" alt="Christmas tree">
+            
+        </div>
+
+        <div id="tree4" class="tree">
+            <img class="treeImage" src="tree4.png" alt="Christmas tree">
+            
+        </div>
+        <canvas id="nebulaCanvas"></canvas>
+
+        <button id="hangButton">Leave me a gift!</button>
+        <button id="cancelButton" class="outline" hidden>Cancel</button>
+
+        <p id="hint" hidden>Tap the tree where you want your gift!</p>
+
+        <dialog id="writeBox">
+            <form id="form">
+                <h2>Send me a gift!</h2>
+
+                <p>Pick a gift:</p>
+
+                <div id="picker">
+                    <label>
+                        <input type="radio" name="gift" value="gift1.png" checked>
+                        <img src="gift1.png" alt="Gift 1">
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gift" value="gift2.png">
+                        <img src="gift2.png" alt="Gift 2">
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gift" value="gift3.png">
+                        <img src="gift3.png" alt="Gift 3">
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gift" value="gift4.png">
+                        <img src="gift4.png" alt="Gift 4">
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gift" value="gift5.png">
+                        <img src="gift5.png" alt="Gift 5">
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gift" value="gift6.png">
+                        <img src="gift6.png" alt="Gift 6">
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gift" value="gift7.png">
+                        <img src="gift7.png" alt="Gift 7">
+                    </label>
+                </div>
+
+                <label for="nameInput">Your name</label>
+                <input id="nameInput" type="text" maxlength="30" required>
+
+                <label for="messageInput">Your message</label>
+                <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+                <label for="photoInput">📷 Add a photo (optional)</label>
+                <input
+                    id="photoInput"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <label for="musicLinkInput">🎵 Add a music link (optional)</label>
+                <input
+                    id="musicLinkInput"
+                    type="url"
+                    placeholder="Spotify, YouTube or YouTube Music link"
+                >
+
+                <label for="unlockDateInput">⏳ Time Capsule (optional)</label>
+                <input
+                    id="unlockDateInput"
+                    type="datetime-local"
+                >
+                <p class="note">Your gift will be locked until this date.</p>
+
+                <label class="privateOption">
+                    <input type="checkbox" id="privateMessage">
+                    <span>🔒 Private message (only the site owner can read)</span>
+                </label>
+
+                <button type="submit">Hang gift on tree!</button>
+                <button type="button" id="deleteMyGiftButton" class="outline" hidden>
+                🗑️ Delete my gift
+                </button>
+                <button type="button" id="formCancel" class="outline">Cancel</button>
+            </form>
+        </dialog>
+
+        <dialog id="readBox">
+            <img id="readGift" alt="" width="80">
+            <p id="readAdmin" class="adminBadge" hidden>ADMIN</p>
+            <p id="readMessage"></p>
+            <p id="readName" class="note"></p>
+            <img id="readPhoto" alt="Gift photo" hidden>
+<a id="readMusicLink" target="_blank" rel="noopener noreferrer" hidden>
+    🎵 Listen to this song
+</a>
+<p id="readUnlockDate" class="note" hidden></p>
+            <button id="editButton" type="button" hidden>Edit my message</button>
+            <button id="deleteButton" hidden>Delete message</button>
+            <button id="closeButton" class="outline">Close</button>
+        </dialog>
+
+
+
+
+
+        <div id="musicPlayer">
+            <div id="musicInfo">
+                <span id="musicTitle">Winter Radio</span>
+                <span id="musicStatus">Ready to play</span>
+            </div>
+
+            <audio id="audioPlayer"></audio>
+
+            <div id="musicControls">
+                <button id="previousTrack" type="button">⏮</button>
+                <button id="playPause" type="button">▶</button>
+                <button id="nextTrack" type="button">⏭</button>
+            </div>
+
+            <input type="range" id="musicProgress" min="0" max="100" value="0">
+        </div>
+
+        <button id="darkModeButton">◐ Dark Mode</button>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+        <script src="script.js"></script>
+        
+    </body>
+</html>
